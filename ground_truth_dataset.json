@@ -1,0 +1,542 @@
+[
+  {
+    "query": "What is Universal Credit?",
+    "ground_truth": "Universal Credit is a payment to help with your living costs. It is paid monthly, or twice a month for some people in Scotland."
+  },
+  {
+    "query": "Who can apply for Universal Credit?",
+    "ground_truth": "You may be able to get Universal Credit if you are on a low income, out of work, working (including self-employed or part time), or unable to work."
+  },
+  {
+    "query": "What are the basic eligibility requirements for Universal Credit?",
+    "ground_truth": "You must live in the UK, be aged 18 or over (with some exceptions for 16 to 17 year olds), be under State Pension age, and have £16,000 or less in money, savings and investments."
+  },
+  {
+    "query": "How much is the monthly standard allowance for a single person under 25?",
+    "ground_truth": "£316.98 per month."
+  },
+  {
+    "query": "How much is the monthly standard allowance for a single person aged 25 or over?",
+    "ground_truth": "£400.14 per month."
+  },
+  {
+    "query": "How much do couples both under 25 receive as a standard allowance?",
+    "ground_truth": "£497.55 per month for both."
+  },
+  {
+    "query": "How much do couples receive if one or both are 25 or over?",
+    "ground_truth": "£628.10 per month for both."
+  },
+  {
+    "query": "How much extra Universal Credit can you get for your first child born before 6 April 2017?",
+    "ground_truth": "£339 per month."
+  },
+  {
+    "query": "How much extra Universal Credit can you get for a first child born on or after 6 April 2017?",
+    "ground_truth": "£292.81 per month."
+  },
+  {
+    "query": "How much can you claim back for childcare costs under Universal Credit?",
+    "ground_truth": "You can claim back up to 85% of your childcare costs. The maximum each month is £1,031.88 for one child or £1,768.94 for two or more children."
+  },
+  {
+    "query": "How do wages affect Universal Credit payments?",
+    "ground_truth": "For every £1 you earn from working, your Universal Credit payment goes down by 55p."
+  },
+  {
+    "query": "Is there a limit to how many hours you can work and still get Universal Credit?",
+    "ground_truth": "There is no limit to how many hours you can work and still get Universal Credit, but the amount you receive depends on how much you earn."
+  },
+  {
+    "query": "What is a work allowance in Universal Credit?",
+    "ground_truth": "A work allowance is the amount you can earn before your Universal Credit payment starts to reduce, if you have responsibility for a child or have a disability or health condition."
+  },
+  {
+    "query": "How often is Universal Credit paid?",
+    "ground_truth": "Universal Credit is paid once a month, usually into your bank, building society or credit union account."
+  },
+  {
+    "query": "How long does it usually take to get your first Universal Credit payment?",
+    "ground_truth": "It usually takes around 5 weeks to get your first payment."
+  },
+  {
+    "query": "Can you get Universal Credit paid twice a month?",
+    "ground_truth": "If you live in Scotland, you can choose to be paid once or twice a month."
+  },
+  {
+    "query": "What is a claimant commitment?",
+    "ground_truth": "A claimant commitment is an agreement you must accept to get Universal Credit payments. It records what you agree to do, such as preparing for and looking for work or increasing your earnings."
+  },
+  {
+    "query": "What happens if you do not meet your claimant commitment?",
+    "ground_truth": "If you do not do what you agreed in your claimant commitment, your payment could be reduced or stopped. This is called a sanction."
+  },
+  {
+    "query": "How do you apply for Universal Credit?",
+    "ground_truth": "You apply for Universal Credit online by creating an account and submitting a claim."
+  },
+  {
+    "query": "Can you claim Universal Credit by phone?",
+    "ground_truth": "If you cannot claim online, you can claim by phone through the Universal Credit helpline."
+  },
+  {
+    "query": "How do you report a change of circumstances?",
+    "ground_truth": "You report a change of circumstances by signing in to your Universal Credit account and reporting the change as soon as it happens."
+  },
+  {
+    "query": "What happens if you do not report a change in circumstances?",
+    "ground_truth": "If you do not report a change straight away, you may be overpaid and have to repay the money. You could also face a penalty or court action if you give wrong information."
+  },
+  {
+    "query": "What financial support can you get if you need money urgently?",
+    "ground_truth": "You may be able to apply for an advance, a hardship payment if your payment is stopped or reduced, or an advance for unexpected costs."
+  },
+  {
+    "query": "How can you contact Universal Credit?",
+    "ground_truth": "You can contact Universal Credit through your online account or by calling the Universal Credit helpline on 0800 328 5644."
+  },
+  {
+    "query": "What benefits does Universal Credit replace?",
+    "ground_truth": "Universal Credit replaces Housing Benefit, Income Support, income-based Jobseeker’s Allowance (JSA), and income-related Employment and Support Allowance (ESA)."
+  },
+  {
+    "query": "Who can make a new claim for Housing Benefit?",
+    "ground_truth": "You can only make a new claim for Housing Benefit if you have reached State Pension age or you are in supported, sheltered or temporary housing."
+  },
+  {
+    "query": "Can a single person who has reached State Pension age claim Housing Benefit?",
+    "ground_truth": "Yes. If you are single and have reached State Pension age, you can make a new claim for Housing Benefit."
+  },
+  {
+    "query": "When can couples over State Pension age make a new Housing Benefit claim?",
+    "ground_truth": "They can claim if both have reached State Pension age, or one has reached State Pension age and started claiming Pension Credit as a couple before 15 May 2019, or they are in supported, sheltered or temporary housing."
+  },
+  {
+    "query": "When might you not be able to claim Housing Benefit due to savings?",
+    "ground_truth": "Usually you will not get Housing Benefit if your savings are over £16,000, unless you get Guarantee Credit of Pension Credit."
+  },
+  {
+    "query": "Can you claim Housing Benefit if you are already claiming Universal Credit?",
+    "ground_truth": "No. You usually cannot claim Housing Benefit if you are already claiming Universal Credit, unless you are in temporary or supported housing."
+  },
+  {
+    "query": "What is 'eligible rent' for Housing Benefit?",
+    "ground_truth": "Eligible rent is the amount used to calculate your Housing Benefit claim. It is your actual rent plus any service charges you have to pay, but not things like heating or water costs."
+  },
+  {
+    "query": "How is Housing Benefit reduced if you have one spare bedroom in council or social housing?",
+    "ground_truth": "It is reduced by 14% of the eligible rent for one spare bedroom."
+  },
+  {
+    "query": "How is Housing Benefit reduced if you have two or more spare bedrooms?",
+    "ground_truth": "It is reduced by 25% of the eligible rent for two or more spare bedrooms."
+  },
+  {
+    "query": "Who is expected to share a bedroom for Housing Benefit calculations?",
+    "ground_truth": "An adult couple, two children under 16 of the same sex, and two children under 10 regardless of sex are expected to share."
+  },
+  {
+    "query": "Can an overnight carer be allowed an extra bedroom?",
+    "ground_truth": "Yes. An overnight carer for you, your partner, your child or another adult is allowed a bedroom if they do not live with you but sometimes stay overnight."
+  },
+  {
+    "query": "How is eligible rent calculated for private renters?",
+    "ground_truth": "If you rent privately, your eligible rent amount is either your Local Housing Allowance (LHA) rate or your actual rent, whichever is lower."
+  },
+  {
+    "query": "What factors affect how much Housing Benefit you get?",
+    "ground_truth": "It depends on the lower figure of your eligible rent or LHA rate, your household income including benefits, pensions and savings over £6,000, and your circumstances such as your age or whether you have a disability."
+  },
+  {
+    "query": "How is Housing Benefit paid to council tenants?",
+    "ground_truth": "If you are a council tenant, it is paid into your rent account and you will not receive the money directly."
+  },
+  {
+    "query": "How is Housing Benefit paid to private or housing association tenants?",
+    "ground_truth": "If you are a private or housing association tenant, it is paid into your bank or building society account, rarely by cheque."
+  },
+  {
+    "query": "What is the benefit cap in relation to Housing Benefit?",
+    "ground_truth": "The benefit cap limits the total amount of benefit you can get. If you are affected, your Housing Benefit will go down to make sure your total benefits do not exceed the cap level."
+  },
+  {
+    "query": "How can you apply for Housing Benefit?",
+    "ground_truth": "You can apply through your local council or as part of a Pension Credit claim if you are eligible."
+  },
+  {
+    "query": "How far in advance can you claim Housing Benefit?",
+    "ground_truth": "You can claim in advance by up to 13 weeks, or 17 weeks if you are aged 60 or over."
+  },
+  {
+    "query": "What documents are needed to support a Housing Benefit claim?",
+    "ground_truth": "You will need original documents such as recent payslips, bank or building society statements, proof of other income or investments, and proof of income for any non-dependants living with you."
+  },
+  {
+    "query": "What proof of identity may be required for Housing Benefit?",
+    "ground_truth": "You may need to provide two documents such as a UK photocard driving licence, passport, birth or marriage certificate, certificate of registration or naturalisation, permanent residence card, HMRC or Home Office letter, recent utility bill, bank statement, or benefit award statement."
+  },
+  {
+    "query": "What additional proof is required if you rent from a private landlord?",
+    "ground_truth": "You must provide a tenancy agreement or rent book, or a letter from your landlord confirming your tenancy."
+  },
+  {
+    "query": "What should you do if your circumstances change?",
+    "ground_truth": "You must report a change of circumstances to your council straight away, as your claim may be stopped or reduced if you do not."
+  },
+  {
+    "query": "What types of changes must be reported for Housing Benefit?",
+    "ground_truth": "Changes include starting or stopping work, income changes, moving house, rent changes, going abroad, changes in household members, having a baby, someone dying, or changes to immigration status."
+  },
+  {
+    "query": "What happens if you do not report a change of circumstances?",
+    "ground_truth": "Your claim might be stopped or reduced, and you may have to repay money if you were overpaid."
+  },
+  {
+    "query": "What happens if you have been overpaid Housing Benefit?",
+    "ground_truth": "You may have to repay the money if you did not report a change straight away, gave wrong information, or were overpaid by mistake."
+  },
+  {
+    "query": "How can you appeal a Housing Benefit decision?",
+    "ground_truth": "You can challenge the decision by asking the council to review it or by appealing against it at a tribunal."
+  },
+  {
+    "query": "What is the purpose of the ODF guidance for organisations?",
+    "ground_truth": "It is an introduction to the Open Document Format (ODF) standard and explains how organisations can select ODF-compliant solutions."
+  },
+  {
+    "query": "Which ODF version did the government choose for use across government?",
+    "ground_truth": "The government chose ODF 1.2 for use across government."
+  },
+  {
+    "query": "Why did the government choose ODF 1.2?",
+    "ground_truth": "Because it is an open standard that lowers IT costs, improves security, allows document sharing and editing, and is compatible with a wide range of software including assistive technology."
+  },
+  {
+    "query": "What is the difference between webchat and a chatbot?",
+    "ground_truth": "Webchat is an online conversation between a user and a human advisor, while a chatbot is an online application that helps users solve problems without a human advisor."
+  },
+  {
+    "query": "What regulation must organisations comply with when storing users’ personal data in chatbot services?",
+    "ground_truth": "They must comply with the General Data Protection Regulation (GDPR)."
+  },
+  {
+    "query": "What should organisations make clear when setting up a chatbot?",
+    "ground_truth": "They should make it clear that the user is not talking to a real person and that they are using an automated service."
+  },
+  {
+    "query": "What does making a website accessible mean?",
+    "ground_truth": "It means making sure it can be used by as many people as possible, including people with impairments such as vision, motor, cognitive or hearing difficulties."
+  },
+  {
+    "query": "When did accessibility regulations come into force for public sector bodies?",
+    "ground_truth": "The accessibility regulations came into force on 23 September 2018."
+  },
+  {
+    "query": "What are the four principles public sector websites must meet under accessibility regulations?",
+    "ground_truth": "Websites and apps must be perceivable, operable, understandable and robust."
+  },
+  {
+    "query": "What is the first UK Government Design Principle?",
+    "ground_truth": "Start with user needs."
+  },
+  {
+    "query": "What does the design principle 'Do less' mean?",
+    "ground_truth": "Government should only do what only government can do and reuse or build on what works instead of reinventing solutions."
+  },
+  {
+    "query": "What does the design principle 'Make things open: it makes things better' encourage?",
+    "ground_truth": "It encourages sharing code, designs, ideas and failures to improve services through openness."
+  },
+  {
+    "query": "When must public-facing services use GOV.UK One Login?",
+    "ground_truth": "All public-facing services that require users to prove their identity and log in must use GOV.UK One Login."
+  },
+  {
+    "query": "Which organisations are exempt from the GOV.UK One Login commitment?",
+    "ground_truth": "Health organisations with the exception of the Department of Health and Social Care (DHSC) are exempt."
+  },
+  {
+    "query": "What is the purpose of the Technology Code of Practice?",
+    "ground_truth": "It is a set of criteria to help government design, build and buy technology."
+  },
+  {
+    "query": "What does the Technology Code of Practice require during spend controls?",
+    "ground_truth": "You must consider all points of the Technology Code of Practice as part of the Cabinet Office spend control process."
+  },
+  {
+    "query": "What does 'Use cloud first' mean in the Technology Code of Practice?",
+    "ground_truth": "It means considering public cloud solutions first, as stated in the Cloud First policy."
+  },
+  {
+    "query": "What format should documents be published in wherever possible to maximise accessibility?",
+    "ground_truth": "Documents should be published in HTML format wherever possible."
+  },
+  {
+    "query": "What is required if you keep a PDF on GOV.UK?",
+    "ground_truth": "You are legally required to publish an accessible version with it."
+  },
+  {
+    "query": "What is PDF/A used for?",
+    "ground_truth": "PDF/A is an open standard for archiving government documents intended for long-term digital storage."
+  },
+  {
+    "query": "What API style is recommended for government APIs?",
+    "ground_truth": "The REST API style is recommended."
+  },
+  {
+    "query": "Which data format should be used where possible for REST API responses?",
+    "ground_truth": "JSON Data Interchange Standard should be used where possible."
+  },
+  {
+    "query": "What security protocol should be used to secure APIs over the web?",
+    "ground_truth": "You must use TLS 1.2 or above and serve APIs over HTTPS."
+  },
+  {
+    "query": "How should APIs be versioned according to the guidance?",
+    "ground_truth": "APIs should be versioned using a version number in the URI, such as /v1."
+  },
+  {
+    "query": "What must public sector organisations publish to meet accessibility regulations?",
+    "ground_truth": "They must publish an accessibility statement on their website or app."
+  },
+  {
+    "query": "Who monitors public sector bodies for compliance with accessibility regulations?",
+    "ground_truth": "The Government Digital Service (GDS) monitors public sector bodies."
+  },
+  {
+    "query": "Where can users seek help if they are not satisfied with an organisation’s accessibility response?",
+    "ground_truth": "They can contact the Equality Advisory and Support Service (EASS), or in Northern Ireland the Equality Commission for Northern Ireland."
+  },
+  {
+    "query": "What does the Benefits section on GOV.UK include?",
+    "ground_truth": "It includes eligibility, appeals, tax credits and Universal Credit."
+  },
+  {
+    "query": "Which benefit is included under financial support if you're temporarily unable to work?",
+    "ground_truth": "It includes Universal Credit and Employment and Support Allowance (ESA)."
+  },
+  {
+    "query": "What financial support is available if you are caring for someone?",
+    "ground_truth": "Support includes Universal Credit."
+  },
+  {
+    "query": "What types of financial support are available if you're disabled?",
+    "ground_truth": "There is a wide range of disability-related financial support, including benefits, payments, grants and concessions."
+  },
+  {
+    "query": "Which main benefits might you get if you're disabled?",
+    "ground_truth": "You might get Universal Credit, Personal Independence Payment (PIP) or Disability Living Allowance (DLA), Attendance Allowance, and New Style Employment and Support Allowance (ESA)."
+  },
+  {
+    "query": "Who can claim Disability Living Allowance (DLA) for children?",
+    "ground_truth": "Disability Living Allowance for children is a tax-free benefit for children under 16 to help with the extra costs caused by long-term ill health or a disability."
+  },
+  {
+    "query": "Who can claim Personal Independence Payment (PIP)?",
+    "ground_truth": "PIP is a tax-free benefit for people aged 16 or over who have not reached State Pension age and can help with extra costs caused by long-term ill health or a disability."
+  },
+  {
+    "query": "Who can claim Attendance Allowance?",
+    "ground_truth": "Attendance Allowance is for people who are State Pension age or over, have a disability and need someone to help look after them."
+  },
+  {
+    "query": "When can you claim New Style Employment and Support Allowance (ESA)?",
+    "ground_truth": "You may be able to get New Style ESA if you cannot work because of illness or disability."
+  },
+  {
+    "query": "What is Carer’s Allowance?",
+    "ground_truth": "Carer’s Allowance is extra money to help you look after someone with substantial caring needs."
+  },
+  {
+    "query": "What is Carer’s Credit?",
+    "ground_truth": "Carer’s Credit helps ensure there are no gaps in your National Insurance record if you take on caring responsibilities."
+  },
+  {
+    "query": "What parking benefit is available for disabled people with severe walking difficulties?",
+    "ground_truth": "The Blue Badge scheme provides parking benefits for disabled people with severe walking difficulties who travel either as drivers or passengers."
+  },
+  {
+    "query": "Who can get a vehicle tax exemption?",
+    "ground_truth": "You can apply for exemption from paying vehicle tax if you receive qualifying mobility components such as the higher rate mobility component of DLA or the enhanced rate mobility component of PIP."
+  },
+  {
+    "query": "How much vehicle tax reduction can eligible people receive?",
+    "ground_truth": "Eligible people can get a 50% reduction in vehicle tax on one vehicle."
+  },
+  {
+    "query": "What is the Motability Scheme?",
+    "ground_truth": "The Motability Scheme can help you lease a car, powered wheelchair or scooter if you receive qualifying mobility benefits."
+  },
+  {
+    "query": "Can you get VAT relief on adapted vehicles?",
+    "ground_truth": "You may not have to pay VAT on having a vehicle adapted to suit your condition or on the lease of a Motability vehicle."
+  },
+  {
+    "query": "What products may qualify for VAT relief for disabled people?",
+    "ground_truth": "Qualifying products include items designed or adapted for a disability, such as adjustable beds, stair lifts, wheelchairs, medical appliances, braille paper or low vision aids, and certain building work like ramps."
+  },
+  {
+    "query": "Who qualifies as disabled for VAT relief purposes?",
+    "ground_truth": "You qualify if you have a physical or mental impairment affecting everyday activities, have a chronic sickness such as diabetes, or are terminally ill."
+  },
+  {
+    "query": "Do elderly people automatically qualify for VAT relief?",
+    "ground_truth": "No. You do not qualify if you are elderly but not disabled, or if you are temporarily disabled."
+  },
+  {
+    "query": "Can you apply to your council for help adapting your home?",
+    "ground_truth": "Yes. You can apply to your council for equipment or help to adapt your home if you have a disability."
+  },
+  {
+    "query": "What are Disabled Facilities Grants?",
+    "ground_truth": "Disabled Facilities Grants are local council grants that help towards the cost of essential adaptations to your home to enable you to continue living there."
+  },
+  {
+    "query": "What is the Council Tax Disabled Band Reduction Scheme?",
+    "ground_truth": "It provides a reduction in your Council Tax bill if your home has certain features that are essential because of your disability."
+  },
+  {
+    "query": "Can you get help with housing costs if you're on a low income?",
+    "ground_truth": "If you're eligible for Universal Credit, you could get help paying for your housing."
+  },
+  {
+    "query": "Is Housing Benefit being replaced?",
+    "ground_truth": "Housing Benefit is being replaced by Universal Credit and most people will need to claim Universal Credit instead."
+  },
+  {
+    "query": "What are the eligibility conditions for New Style Jobseeker’s Allowance (JSA)?",
+    "ground_truth": "You must have worked as an employee and paid Class 1 National Insurance contributions, usually in the last 2 to 3 years, and take reasonable steps to look for work."
+  },
+  {
+    "query": "What is Blind Person’s Allowance?",
+    "ground_truth": "Blind Person’s Allowance allows you to receive an amount of income without having to pay tax and is added to your personal tax allowance."
+  },
+  {
+    "query": "Who can get a 50% TV licence discount?",
+    "ground_truth": "You can get 50% off your TV licence if you are registered blind or severely sight impaired, or live with someone who is."
+  },
+  {
+    "query": "What evidence is needed to claim the TV licence concession for blind people?",
+    "ground_truth": "You need a certificate from your local council or ophthalmologist stating that you are registered blind or severely sight impaired."
+  },
+  {
+    "query": "When can you claim Industrial Injuries Disablement Benefit?",
+    "ground_truth": "You may be entitled to Industrial Injuries Disablement Benefit if you're disabled as a result of an accident at work, a disease, or deafness caused by work."
+  },
+  {
+    "query": "When can you claim Constant Attendance Allowance?",
+    "ground_truth": "You can claim Constant Attendance Allowance if you need daily care and attention because of a disability and claim Industrial Injuries Disablement Benefit."
+  },
+  {
+    "query": "When can you claim armed forces compensation?",
+    "ground_truth": "You can claim compensation if, while serving in the armed forces, you got an injury or illness or an existing condition was made worse."
+  },
+  {
+    "query": "Can you also apply for Constant Attendance Allowance under armed forces compensation?",
+    "ground_truth": "Yes. You can also apply for Constant Attendance Allowance if you need daily care for a disability."
+  },
+  {
+    "query": "Do you pay VAT on repairs and spare parts for qualifying disability equipment?",
+    "ground_truth": "You will not be charged VAT on repairs, maintenance, installation work, spare parts or accessories for qualifying disability equipment."
+  },
+  {
+    "query": "Is Disability Living Allowance (DLA) for adults still open to new applications?",
+    "ground_truth": "You can no longer apply for DLA. It is being replaced by other benefits."
+  },
+  {
+    "query": "What happens if you already get DLA in England or Wales?",
+    "ground_truth": "You will get a letter telling you when your DLA will end and how you can apply for Personal Independence Payment (PIP)."
+  },
+  {
+    "query": "Can someone over 16 apply for DLA?",
+    "ground_truth": "No. If you’re over 16 you cannot apply for DLA. You can apply for Personal Independence Payment (PIP) instead, if eligible."
+  },
+  {
+    "query": "What benefit can you apply for if you’re over State Pension age and do not get DLA?",
+    "ground_truth": "You can apply for Attendance Allowance."
+  },
+  {
+    "query": "What has happened to DLA claims in Scotland?",
+    "ground_truth": "All existing claims for DLA have been moved to Scottish Adult Disability Living Allowance."
+  },
+  {
+    "query": "What must you do if your DLA claim is ending and you want PIP?",
+    "ground_truth": "You must apply for PIP within 28 days of being invited to apply."
+  },
+  {
+    "query": "How long will DLA continue after a PIP decision is made?",
+    "ground_truth": "DLA will continue to be paid until at least 28 days after a decision is made about your PIP application."
+  },
+  {
+    "query": "What are the two components of DLA?",
+    "ground_truth": "DLA is made up of two components: the care component and the mobility component."
+  },
+  {
+    "query": "What determines how much DLA you get?",
+    "ground_truth": "How much DLA you get depends on how your disability or health condition affects you."
+  },
+  {
+    "query": "What are the weekly rates for the DLA care component?",
+    "ground_truth": "Lowest: £29.20 per week. Middle: £73.90 per week. Highest: £110.40 per week."
+  },
+  {
+    "query": "What is the weekly rate for the lower mobility component of DLA?",
+    "ground_truth": "£29.20 per week."
+  },
+  {
+    "query": "What is the weekly rate for the higher mobility component of DLA?",
+    "ground_truth": "£77.05 per week."
+  },
+  {
+    "query": "When might you qualify for the care component of DLA?",
+    "ground_truth": "If you need help with washing, dressing, eating, using the toilet, communicating your needs, need supervision, cannot prepare a cooked meal, or need someone with you during dialysis."
+  },
+  {
+    "query": "When might you qualify for the mobility component of DLA?",
+    "ground_truth": "If you cannot walk, can only walk a short distance without severe discomfort, could become very ill if you try to walk, or need supervision when walking outdoors."
+  },
+  {
+    "query": "How often is DLA usually paid?",
+    "ground_truth": "DLA is usually paid every 4 weeks on a Wednesday."
+  },
+  {
+    "query": "What happens if your DLA payment date falls on a bank holiday?",
+    "ground_truth": "You will usually be paid before the bank holiday."
+  },
+  {
+    "query": "Where are DLA payments paid into?",
+    "ground_truth": "They are paid into your bank or building society account."
+  },
+  {
+    "query": "What should you do if your circumstances change while getting DLA?",
+    "ground_truth": "You must contact the Disability Service Centre if your circumstances change."
+  },
+  {
+    "query": "What could happen if you do not report a change in circumstances?",
+    "ground_truth": "You could be taken to court or have to pay a penalty if you give wrong information or do not report a change."
+  },
+  {
+    "query": "What should you do if you move from England or Wales to Scotland while receiving DLA?",
+    "ground_truth": "You must tell DWP that you have moved and contact Social Security Scotland."
+  },
+  {
+    "query": "What should you do if you move from Scotland to England or Wales while receiving Scottish Adult Disability Living Allowance?",
+    "ground_truth": "You must tell Social Security Scotland and contact the Disability Service Centre."
+  },
+  {
+    "query": "What happens if you have been paid too much DLA?",
+    "ground_truth": "You may have to repay the money if you did not report a change straight away, gave wrong information, or were overpaid by mistake."
+  },
+  {
+    "query": "How can you challenge a decision about your DLA claim?",
+    "ground_truth": "You can challenge a decision by asking for a mandatory reconsideration."
+  },
+  {
+    "query": "What identification might you need at a DLA assessment?",
+    "ground_truth": "You can use a passport or any three of the following: birth certificate, full driving licence, life assurance policy, or bank statements."
+  },
+  {
+    "query": "Can you get extra benefits if you receive DLA?",
+    "ground_truth": "Yes. You could get extra benefits, and if eligible for Universal Credit you could get an extra amount on top of your standard allowance."
+  }
+]

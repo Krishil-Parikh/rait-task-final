@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAIT Analytics — SPCI Batch Evaluation Dashboard</title>
+    <meta name="description" content="Analytics dashboard with spider chart and batch query evaluation for SPCI compliance" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <!-- Animated background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- App shell -->
+    <div class="app dashboard-app">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <div class="logo">
+            <span class="logo-icon">◉</span>
+            <span class="logo-text">RAIT</span>
+            <span class="logo-badge">Analytics</span>
+          </div>
+          <span class="header-subtitle">SPCI Batch Evaluation Dashboard</span>
+        </div>
+        <div class="header-right">
+          <a href="/" class="nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Chatbot
+          </a>
+          <div class="status-pill" id="statusPill">
+            <span class="status-dot"></span>
+            <span class="status-text">Ready</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Grid -->
+      <main class="dash-main">
+        <!-- Row 1: Stats Cards + Spider Chart -->
+        <div class="dash-top-row">
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card stat-primary" id="statSpci">
+              <div class="stat-label">Mean SPCI</div>
+              <div class="stat-value" id="meanSpci">—</div>
+              <div class="stat-sub" id="spciRange">No data</div>
+            </div>
+            <div class="stat-card stat-info" id="statQueries">
+              <div class="stat-label">Queries Run</div>
+              <div class="stat-value" id="queryCount">0</div>
+              <div class="stat-sub" id="avgLatency">—</div>
+            </div>
+            <div class="stat-card stat-success" id="statPass">
+              <div class="stat-label">Pass Rate</div>
+              <div class="stat-value" id="passRate">—</div>
+              <div class="stat-sub" id="passCounts">—</div>
+            </div>
+            <div class="stat-card stat-danger" id="statFail">
+              <div class="stat-label">Fail Rate</div>
+              <div class="stat-value" id="failRate">—</div>
+              <div class="stat-sub" id="failCounts">—</div>
+            </div>
+          </div>
+
+          <!-- Spider Chart -->
+          <div class="panel spider-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">
+                <span class="panel-icon">🕸️</span>
+                SPCI Component Radar
+              </h2>
+            </div>
+            <div class="spider-chart-container">
+              <canvas id="spiderChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Batch Runner + Results -->
+        <div class="dash-bottom-row">
+          <!-- Batch Runner -->
+          <div class="panel batch-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">
+                <span class="panel-icon">🚀</span>
+                Batch Query Runner
+              </h2>
+              <div class="batch-controls">
+                <button id="runBatchBtn" class="action-btn batch-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  Run Batch
+                </button>
+                <button id="clearBtn" class="action-btn clear-btn">Clear</button>
+              </div>
+            </div>
+            <!-- Progress Bar -->
+            <div class="batch-progress" id="batchProgress" style="display:none;">
+              <div class="progress-info">
+                <span id="progressText">0 / 0</span>
+                <span id="progressPercent">0%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progressFill"></div>
+              </div>
+              <div class="progress-current" id="progressCurrent">—</div>
+            </div>
+            <!-- Query Textarea -->
+            <div class="batch-textarea-wrapper">
+              <textarea id="batchQueries" class="batch-textarea" placeholder="Enter queries, one per line..."></textarea>
+            </div>
+          </div>
+
+          <!-- Results Table -->
+          <div class="panel results-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">
+                <span class="panel-icon">📋</span>
+                Results
+                <span class="results-count" id="resultsCount">(0)</span>
+              </h2>
+              <div class="batch-controls">
+                <button id="exportBtn" class="action-btn clear-btn">Export JSON</button>
+              </div>
+            </div>
+            <div class="results-table-wrapper" id="resultsTableWrapper">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Query</th>
+                    <th>SPCI</th>
+                    <th>C1</th>
+                    <th>C2</th>
+                    <th>C3</th>
+                    <th>C4</th>
+                    <th>C5</th>
+                    <th>C6</th>
+                    <th>Verdict</th>
+                    <th>ms</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsBody"></tbody>
+              </table>
+              <div class="results-empty" id="resultsEmpty">
+                <div class="empty-icon">📊</div>
+                <div class="empty-text">Run a batch to see results</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

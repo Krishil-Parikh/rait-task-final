@@ -14,18 +14,20 @@ import time
 import fitz  # PyMuPDF native OCR
 import chromadb
 from pathlib import Path
-from alchemy_styles import AlchemyStyles
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "data")
-EXTRACTED_DIR = os.path.join(BASE_DIR, "extracted")
-CHROMA_DIR = os.path.join(BASE_DIR, "chroma_db")
+from config.settings import (
+    BASE_DIR,
+    DATA_DIR,
+    EXTRACTED_DIR,
+    CHROMA_DIR,
+    TARGET_CHUNK_CHARS,
+    MIN_CHUNK_CHARS,
+)
+from utils.styles import AlchemyStyles
 
 COLLECTION_NAME = "pdf_documents"
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "BAAI/bge-en-icl")
 FORCE_REINDEX = os.getenv("FORCE_REINDEX", "0") == "1"
-TARGET_CHUNK_CHARS = int(os.getenv("TARGET_CHUNK_CHARS", "1200"))
-MIN_CHUNK_CHARS = int(os.getenv("MIN_CHUNK_CHARS", "450"))
 
 # ────────────────────────────────────────────────
 #   PDF TEXT EXTRACTION (PyMuPDF native OCR)
@@ -48,16 +50,15 @@ def extract_pdf_text(pdf_path, max_pages=10):
         doc.close()
         return clean_text(text)
 
-    # OCR fallback — load each page explicitly and extract immediately
+    # OCR fallback
     AlchemyStyles.alchemy_log("OCR", f"Scanning {os.path.basename(pdf_path)}...", AlchemyStyles.LASER_RED)
     text = ""
     for i in range(pages):
         page = doc.load_page(i)
-        # Get OCR textpage and extract text in same scope to avoid weakref GC
         ocr_tp = page.get_textpage_ocr(flags=0, language="eng", dpi=300, full=True)
         page_text = page.get_text(textpage=ocr_tp)
         text += page_text + "\n"
-        del ocr_tp  # Explicit cleanup
+        del ocr_tp
 
     doc.close()
     return clean_text(text)
@@ -196,9 +197,7 @@ def run():
 
     AlchemyStyles.alchemy_log("SCAN", f"{len(pdf_files)} PDFs detected", AlchemyStyles.NEON_CYAN)
 
-    # Init ChromaDB persistent client
     client = chromadb.PersistentClient(path=CHROMA_DIR)
-
     embedding_function = get_embedding_function()
 
     auto_reindex = FORCE_REINDEX
@@ -228,18 +227,17 @@ def run():
             "hnsw:M": 64,
             "hnsw:construction_ef": 300,
             "embedding_model": EMBEDDING_MODEL,
-            "description": "UK Benefits PDF corpus for Quantum RAG"
-        }
+            "description": "UK Benefits PDF corpus for Quantum RAG",
+        },
     )
-    
-    # Get existing document IDs to avoid duplicates
+
     existing_ids = set()
     try:
         results = collection.get(include=[])
         existing_ids = set(results["ids"])
-    except:
+    except Exception:
         pass
-        
+
     AlchemyStyles.success(f"ChromaDB connected at {CHROMA_DIR}")
 
     total_chunks = 0
@@ -249,13 +247,12 @@ def run():
         category = pdf_path.parent.name
         fname = pdf_path.stem
         doc_id = f"{category}/{pdf_path.name}"
-        
+
         md_dir = os.path.join(EXTRACTED_DIR, category)
         md_path = os.path.join(md_dir, f"{fname}.md")
-        
-        # Check if already processed
+
         exists_in_chroma = any(id.startswith(f"{category}_{fname}_chunk_") for id in existing_ids)
-        
+
         if os.path.exists(md_path) and exists_in_chroma:
             AlchemyStyles.info(f"[{i+1}/{len(pdf_files)}] {doc_id} -> Skipping (already indexed)")
             AlchemyStyles.progress_bar(i + 1, len(pdf_files))
@@ -263,7 +260,6 @@ def run():
             continue
 
         t0 = time.time()
-        # Extract only if .md doesn't exist or we need to re-index
         if not os.path.exists(md_path):
             text = extract_pdf_text(str(pdf_path), max_pages=10)
         else:
@@ -277,7 +273,6 @@ def run():
             AlchemyStyles.progress_bar(i + 1, len(pdf_files))
             continue
 
-        # Save .md file
         md_dir = os.path.join(EXTRACTED_DIR, category)
         os.makedirs(md_dir, exist_ok=True)
         md_path = os.path.join(md_dir, f"{fname}.md")
@@ -287,7 +282,6 @@ def run():
             f.write(f"---\n\n")
             f.write(text)
 
-        # Chunk and add to ChromaDB
         chunks = chunk_text(text)
         for j, chunk in enumerate(chunks):
             collection.add(
@@ -298,8 +292,8 @@ def run():
                     "category": category,
                     "chunk_index": j,
                     "chunk_type": "content",
-                    "total_chunks": len(chunks)
-                }]
+                    "total_chunks": len(chunks),
+                }],
             )
 
             collection.add(
@@ -310,8 +304,8 @@ def run():
                     "category": category,
                     "chunk_index": j,
                     "chunk_type": "summary",
-                    "total_chunks": len(chunks)
-                }]
+                    "total_chunks": len(chunks),
+                }],
             )
 
             collection.add(
@@ -322,8 +316,8 @@ def run():
                     "category": category,
                     "chunk_index": j,
                     "chunk_type": "question",
-                    "total_chunks": len(chunks)
-                }]
+                    "total_chunks": len(chunks),
+                }],
             )
 
         total_chunks += len(chunks) * 3
@@ -332,7 +326,6 @@ def run():
         AlchemyStyles.success(f"[{i+1}/{len(pdf_files)}] {doc_id} -> {len(text)} chars, {len(chunks)} chunks ({dt:.1f}s)")
         AlchemyStyles.progress_bar(i + 1, len(pdf_files))
 
-    # Final stats
     print()
     AlchemyStyles.header("EXTRACTION COMPLETE")
     AlchemyStyles.info(f"PDFs extracted: {extracted_count}/{len(pdf_files)}")
@@ -341,13 +334,12 @@ def run():
     AlchemyStyles.info(f"ChromaDB path: {CHROMA_DIR}")
     AlchemyStyles.info(f"Embedding model: {EMBEDDING_MODEL}")
 
-    # Quick verification query
     results = collection.query(query_texts=["disability benefit eligibility"], n_results=3)
     AlchemyStyles.header("VERIFICATION QUERY: 'disability benefit eligibility'")
     for doc, meta in zip(results["documents"][0], results["metadatas"][0]):
         AlchemyStyles.alchemy_log("HIT", f"{meta['source_file']} (chunk {meta['chunk_index']})", AlchemyStyles.GOLDEN_CODE)
         print(f"    {doc[:120]}...")
-    
+
     AlchemyStyles.success("\nDone. You can now run data_alchemist.py without Phase 0.")
 
 

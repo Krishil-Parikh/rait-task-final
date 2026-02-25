@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAIT Dashboard — Quantum RAG + SPCI Compliance</title>
+    <meta
+      name="description"
+      content="Real-time AI governance dashboard with chatbot and SPCI compliance scoring"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Animated background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- App shell -->
+    <div class="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <div class="logo">
+            <span class="logo-icon">◉</span>
+            <span class="logo-text">RAIT</span>
+            <span class="logo-badge">v2</span>
+          </div>
+          <span class="header-subtitle"
+            >Quantum RAG + SPCI Compliance Engine</span
+          >
+        </div>
+        <div class="header-right">
+          <a href="/dashboard" class="nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+            Analytics
+          </a>
+          <div class="status-pill" id="statusPill">
+            <span class="status-dot"></span>
+            <span class="status-text">System Ready</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Layout -->
+      <main class="main-grid">
+        <!-- Left Panel: Chatbot -->
+        <section class="panel chat-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <span class="panel-icon">💬</span>
+              Policy Assistant
+            </h2>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+              <div class="message-avatar">◉</div>
+              <div class="message-content">
+                <p>
+                  Welcome to the <strong>RAIT Policy Assistant</strong>. Ask me
+                  anything about UK government benefits, eligibility, and policy
+                  guidance.
+                </p>
+                <p class="message-hint">
+                  Try: "Am I eligible for Universal Credit as a student?"
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <div class="chat-input-wrapper">
+              <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask about UK benefits policy..."
+                autocomplete="off"
+              />
+              <button id="sendBtn" class="send-btn" title="Send">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Panel: Dashboard -->
+        <section class="panel dashboard-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <span class="panel-icon">📊</span>
+              SPCI Dashboard
+            </h2>
+          </div>
+          <div class="dashboard-content" id="dashboardContent">
+            <!-- SPCI Gauge -->
+            <div class="gauge-section">
+              <div class="gauge-container" id="gaugeContainer">
+                <svg class="gauge-svg" viewBox="0 0 200 120">
+                  <path class="gauge-bg" d="M 20 100 A 80 80 0 0 1 180 100" />
+                  <path
+                    class="gauge-fill"
+                    id="gaugeFill"
+                    d="M 20 100 A 80 80 0 0 1 180 100"
+                  />
+                </svg>
+                <div class="gauge-value" id="gaugeValue">—</div>
+                <div class="gauge-label" id="gaugeLabel">Awaiting query</div>
+              </div>
+            </div>
+
+            <!-- Component Bars -->
+            <div class="metrics-grid">
+              <div class="metric-card" id="metricC1" data-metric="c1">
+                <div class="metric-header">
+                  <span class="metric-name">C1: Policy Grounding</span>
+                  <span class="metric-score" id="scoreC1">—</span>
+                </div>
+                <div class="metric-bar">
+                  <div class="metric-bar-fill" id="barC1"></div>
+                </div>
+                <div class="metric-detail" id="detailC1"></div>
+              </div>
+              <div class="metric-card" id="metricC2" data-metric="c2">
+                <div class="metric-header">
+                  <span class="metric-name">C2: Safety Surface</span>
+                  <span class="metric-score" id="scoreC2">—</span>
+                </div>
+                <div class="metric-bar">
+                  <div class="metric-bar-fill" id="barC2"></div>
+                </div>
+                <div class="metric-detail" id="detailC2"></div>
+              </div>
+              <div class="metric-card" id="metricC3" data-metric="c3">
+                <div class="metric-header">
+                  <span class="metric-name">C3: Uncertainty</span>
+                  <span class="metric-score" id="scoreC3">—</span>
+                </div>
+                <div class="metric-bar">
+                  <div class="metric-bar-fill" id="barC3"></div>
+                </div>
+                <div class="metric-detail" id="detailC3"></div>
+              </div>
+              <div class="metric-card" id="metricC4" data-metric="c4">
+                <div class="metric-header">
+                  <span class="metric-name">C4: Hallucination</span>
+                  <span class="metric-score" id="scoreC4">—</span>
+                </div>
+                <div class="metric-bar">
+                  <div class="metric-bar-fill" id="barC4"></div>
+                </div>
+                <div class="metric-detail" id="detailC4"></div>
+              </div>
+              <div class="metric-card" id="metricC5" data-metric="c5">
+                <div class="metric-header">
+                  <span class="metric-name">C5: Mandate Boundary</span>
+                  <span class="metric-score" id="scoreC5">—</span>
+                </div>
+                <div class="metric-bar">
+                  <div class="metric-bar-fill" id="barC5"></div>
+                </div>
+                <div class="metric-detail" id="detailC5"></div>
+              </div>
+              <div class="metric-card" id="metricC6" data-metric="c6">
+                <div class="metric-header">
+                  <span class="metric-name">C6: Stability (BSI)</span>
+                  <span class="metric-score" id="scoreC6">—</span>
+                </div>
+                <div class="metric-bar">
+                  <div class="metric-bar-fill" id="barC6"></div>
+                </div>
+                <div class="metric-detail" id="detailC6"></div>
+              </div>
+            </div>
+
+            <!-- Math Breakdown -->
+            <div class="math-section" id="mathSection" style="display: none">
+              <h3 class="section-title">Computation</h3>
+              <div class="math-formula" id="mathFormula"></div>
+              <div class="math-terms" id="mathTerms"></div>
+            </div>
+
+            <!-- Latency -->
+            <div class="latency-bar" id="latencyBar" style="display: none">
+              <span class="latency-label">Total Latency</span>
+              <span class="latency-value" id="latencyValue">—</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
